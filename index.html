@@ -137,6 +137,9 @@ form.mem{display:grid;gap:16px;background:var(--bg);border:1px solid var(--line)
 .thumbs{display:flex;flex-wrap:wrap;gap:8px}
 .thumbs div{width:72px;height:72px;border-radius:6px;overflow:hidden;background:var(--tint);display:grid;place-items:center;font-size:12px;color:var(--muted);text-align:center;padding:2px}
 .thumbs img,.thumbs video{width:100%;height:100%;object-fit:cover}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.err{margin:0;color:#b5432c;font-size:15px;min-height:0}
+.btn[disabled]{opacity:.6;cursor:wait}
 .done{display:none;padding:18px;border-radius:8px;background:var(--tint)}
 .steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
 .steps li{display:flex;gap:12px;align-items:baseline}
@@ -273,9 +276,10 @@ footer b{display:block;font-family:var(--font);font-weight:500;font-size:26px;co
       <input class="greet" id="greet" type="text" value="ארנון," aria-label="פנייה">
       <label for="letterText" class="sr">המכתב</label>
       <textarea id="letterText" required placeholder="רציתי להגיד לך…"></textarea>
+      <input class="hp" id="letterHp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="row">
-        <small id="letterHint">גרסת תצוגה: המכתב עוד לא נשמר</small>
-        <button class="btn" type="submit">לחתום ולשלוח</button>
+        <small id="letterHint"></small>
+        <button class="btn" type="submit" id="letterBtn">לחתום ולשלוח</button>
       </div>
     </form>
     <div class="env" aria-live="polite">
@@ -313,10 +317,12 @@ footer b{display:block;font-family:var(--font);font-weight:500;font-size:26px;co
         </label>
       </div>
       <div class="thumbs" id="thumbs"></div>
-      <button class="btn" type="submit">לשלוח לאישור</button>
+      <input class="hp" id="memHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" id="memErr" aria-live="polite"></p>
+      <button class="btn" type="submit" id="memBtn">לשלוח לאישור</button>
     </form>
     <div class="done" id="done" aria-live="polite">
-      <p><b>תודה ששיתפת.</b> בגרסת התצוגה הזו הטופס עוד לא מחובר, ולכן שום דבר לא נשלח בפועל. בשלב הבא נחבר אותו כך שכל זיכרון יגיע למשפחה לאישור.</p>
+      <p><b>תודה ששיתפת.</b> הזיכרון הגיע למשפחה, ויופיע כאן אחרי אישור.</p>
       <button class="btn ghost" type="button" id="more">לשתף זיכרון נוסף</button>
     </div>
   </div>
@@ -334,6 +340,9 @@ footer b{display:block;font-family:var(--font);font-weight:500;font-size:26px;co
 <script>
 {
   // ===== תוכן לעריכה =====
+  // כתובת הסקריפט של גוגל (Web App). כל עוד היא ריקה, הטפסים במצב תצוגה בלבד.
+  const FORM_URL = "https://script.google.com/macros/s/AKfycbxikAb_vcQZrsMblBtkHAm61FBXO3QfnwsoA0-ijau8_9F3nZos-xFWyCmnTaVZNzyg/exec";
+
   // [קובץ, שנה, תקופה, נושא]  נושאים: people / pub / nature / life
   const photos = [["p31.jpg","","old","pub"],["p32.jpg","","old","pub"],["p33.jpg","","old","pub"],["p34.jpg","","old","pub"],["p35.jpg","","old","pub"],["p36.jpg","","old","pub"],["p37.jpg","","old","pub"],["p38.jpg","","old","pub"],["p39.jpg","","old","pub"],["p40.jpg","","old","pub"],["p42.jpg","","old","nature"],["p43.jpg","","old","pub"],["p44.jpg","","old","life"],["p48.jpg","","old","nature"],["p51.jpg","","old","life"],["p59.jpg","","old","pub"],["p60.jpg","","old","pub"],["p66.jpg","","old","people"],["p75.jpg","","old","life"],["p61.jpg","1989","old","people"],["p82.jpg","1989","old","people"],["p62.jpg","1990","old","people"],["p22.jpg","2000","old","people"],["p49.jpg","2009","new","people"],["p29.jpg","2011","new","nature"],["p30.jpg","2011","new","nature"],["p52.jpg","2011","new","life"],["p25.jpg","2012","new","people"],["p27.jpg","2012","new","nature"],["p50.jpg","2012","new","nature"],["p55.jpg","2012","new","people"],["p56.jpg","2012","new","people"],["p58.jpg","2012","new","people"],["p68.jpg","2012","new","life"],["p69.jpg","2012","new","life"],["p71.jpg","2012","new","nature"],["p72.jpg","2012","new","nature"],["p78.jpg","2012","new","people"],["p23.jpg","2013","old","nature"],["p45.jpg","2013","new","people"],["p63.jpg","2013","new","people"],["p74.jpg","2013","new","people"],["p26.jpg","2014","new","people"],["p64.jpg","2014","new","people"],["p67.jpg","2014","new","people"],["p73.jpg","2014","new","people"],["p53.jpg","2015","new","people"],["p54.jpg","2015","old","people"],["p01.jpg","2016","new","people"],["p02.jpg","2016","new","people"],["p28.jpg","2016","new","people"],["p47.jpg","2016","new","life"],["p77.jpg","2016","new","people"],["p83.jpg","2016","new","people"],["p03.jpg","2017","new","people"],["p04.jpg","2017","new","people"],["p05.jpg","2017","new","people"],["p06.jpg","2017","new","people"],["p08.jpg","2018","new","life"],["p09.jpg","2018","new","people"],["p10.jpg","2018","new","people"],["p11.jpg","2018","new","people"],["p12.jpg","2018","new","nature"],["p13.jpg","2018","new","nature"],["p79.jpg","2018","new","people"],["p15.jpg","2019","new","people"],["p16.jpg","2019","new","people"],["p17.jpg","2019","new","people"],["p19.jpg","2019","new","people"],["p20.jpg","2019","new","people"],["p21.jpg","2019","new","people"],["p70.jpg","2019","new","people"],["p76.jpg","2019","new","people"],["p80.jpg","2022","new","nature"]];
   const timeline = [
@@ -385,14 +394,32 @@ footer b{display:block;font-family:var(--font);font-weight:500;font-size:26px;co
 
   $("tl").innerHTML = timeline.map(t => `<div class="ev">${t.yr ? `<div class="yr">${esc(t.yr)}</div>` : ""}<h3>${esc(t.title)}</h3>${t.text ? `<p>${esc(t.text)}</p>` : ""}</div>`).join("");
 
+  // sending
+  const send = async payload => {
+    if (!FORM_URL) { await new Promise(r => setTimeout(r, 400)); return; }
+    const res = await fetch(FORM_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+    const out = await res.json().catch(() => ({ ok: res.ok }));
+    if (!out.ok) throw new Error(out.error || "send failed");
+  };
+  if (!FORM_URL) $("letterHint").textContent = "גרסת תצוגה: המכתב עוד לא נשמר";
+
   // letter
-  $("letterForm").addEventListener("submit", e => {
+  $("letterForm").addEventListener("submit", async e => {
     e.preventDefault();
-    if (!$("letterText").value.trim()) return;
-    $("stage").classList.add("sent");
+    const text = $("letterText").value.trim();
+    if (!text) return;
+    const btn = $("letterBtn"); btn.disabled = true; btn.textContent = "שולח…";
+    try {
+      await send({ type: "letter", greet: $("greet").value, text, hp: $("letterHp").value });
+      $("stage").classList.add("sent");
+    } catch (err) {
+      $("letterHint").textContent = "השליחה לא הצליחה. נסו שוב בעוד רגע.";
+    }
+    btn.disabled = false; btn.textContent = "לחתום ולשלוח";
   });
   $("again").addEventListener("click", () => {
     $("letterText").value = "";
+    $("letterHint").textContent = FORM_URL ? "" : "גרסת תצוגה: המכתב עוד לא נשמר";
     $("stage").classList.remove("sent");
     $("letterText").focus();
   });
@@ -414,9 +441,43 @@ footer b{display:block;font-family:var(--font);font-weight:500;font-size:26px;co
   ["dragenter","dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("on"); }));
   ["dragleave","drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("on"); }));
   drop.addEventListener("drop", e => { if (e.dataTransfer.files.length) { files.files = e.dataTransfer.files; show(files.files); } });
-  $("memForm").addEventListener("submit", e => {
+  const MAX_VIDEO = 25 * 1024 * 1024, MAX_TOTAL = 34 * 1024 * 1024;
+  const b64 = blob => new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = bad; r.readAsDataURL(blob); });
+  const shrink = f => new Promise(ok => {
+    if (!/^image\/(jpeg|png|webp|heic|heif)/.test(f.type)) return ok(f);
+    const url = URL.createObjectURL(f), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 2000 / Math.max(im.naturalWidth, im.naturalHeight));
+      if (k === 1 && f.size < 1.5e6) { URL.revokeObjectURL(url); return ok(f); }
+      const c = document.createElement("canvas");
+      c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => ok(b ? new File([b], f.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : f), "image/jpeg", 0.85);
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); ok(f); };
+    im.src = url;
+  });
+  $("memForm").addEventListener("submit", async e => {
     e.preventDefault();
-    $("memForm").style.display = "none"; $("done").style.display = "block";
+    const err = $("memErr"), btn = $("memBtn"); err.textContent = "";
+    const name = $("mName").value.trim(), text = $("mText").value.trim();
+    const list = [...files.files].filter(f => /^(image|video)\//.test(f.type)).slice(0, 15);
+    if (!text && !list.length) { err.textContent = "כתבו זיכרון או צרפו תמונה."; return; }
+    if (list.some(f => f.type.startsWith("video/") && f.size > MAX_VIDEO)) { err.textContent = "אחד הסרטונים גדול מדי (עד 25MB). אפשר לשלוח סרטון קצר יותר."; return; }
+    btn.disabled = true; btn.textContent = "מכין את הקבצים…";
+    try {
+      const ready = await Promise.all(list.map(shrink));
+      if (ready.reduce((a, f) => a + f.size, 0) > MAX_TOTAL) throw new Error("big");
+      btn.textContent = "שולח…";
+      const payload = { type: "memory", name, rel: $("mRel").value.trim(), text, hp: $("memHp").value,
+        files: await Promise.all(ready.map(async f => ({ name: f.name, type: f.type, data: await b64(f) }))) };
+      await send(payload);
+      $("memForm").style.display = "none"; $("done").style.display = "block";
+    } catch (x) {
+      err.textContent = x.message === "big" ? "הקבצים גדולים מדי לשליחה אחת. נסו לשלוח פחות קבצים בכל פעם." : "השליחה לא הצליחה. נסו שוב בעוד רגע.";
+    }
+    btn.disabled = false; btn.textContent = "לשלוח לאישור";
   });
   $("more").addEventListener("click", () => {
     $("memForm").reset(); thumbs.innerHTML = "";
