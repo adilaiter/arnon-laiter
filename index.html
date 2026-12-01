@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לזכר ארנון לייטר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap">
+<style>
+/* VOICE occasion, hushed and tender: a quiet man of the sea
+   IDEA a fisherman's morning: calm water at first light, a small boat, a line in the water
+   PICTURE wide dawn sea scene, layered waves, a boat with one figure fishing
+   COLOUR white ground, deep sea blue fields, sea-glass support, one soft sunrise coral accent
+   TYPE Calibri throughout, Assistant as Hebrew fallback
+   LAYOUT name and dates across the top over plain sky, the sea full-bleed beneath; then calm full-width bands */
+:root{color-scheme:light dark;
+--font:Calibri,Assistant,"Segoe UI",Arial,sans-serif;
+--bg:light-dark(#ffffff,#0a1b26);
+--ink:light-dark(#0f2531,#e6eff2);
+--muted:light-dark(#4b6573,#9db4bf);
+--sea:light-dark(#0b4a6b,#0d3a52);
+--tint:light-dark(#eaf3f5,#102b3a);
+--line:light-dark(#cfe0e6,#1d3f52);
+--glass:light-dark(#6fa9a2,#7fbcb4);
+--sun:#e8835c;
+--sky1:light-dark(#f7e3d3,#0b1c2b);
+--sky2:light-dark(#cfe6ef,#163a52);
+--paper:light-dark(#fffdf8,#f3efe6);
+--paperInk:#2a2a26}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--font);overflow-x:clip}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--font);font-weight:700;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:12px}
+p{margin:0 0 14px}
+a{color:inherit}
+.wrap{max-width:1140px;margin-inline:auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.lead{color:var(--muted);max-width:60ch}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:10px max(5vw,16px)}
+nav b{font-family:var(--font);font-weight:500;font-size:19px;margin-inline-end:auto}
+nav a{text-decoration:none;color:var(--muted);font-size:15px;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+
+/* hero */
+.hero{background:linear-gradient(var(--sky1),var(--sky2));position:relative}
+.hero .top{padding:clamp(32px,5vw,64px) max(5vw,16px) 0;display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,56px);position:relative;z-index:1}
+.face{width:clamp(170px,22vw,280px);aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;border-radius:50% 50% 46% 46%/42% 42% 58% 58%;-webkit-mask:radial-gradient(ellipse 72% 70% at 50% 46%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 72% 70% at 50% 46%,#000 62%,transparent 100%);flex:none}
+.hero .top{text-align:center}
+.hero .dates{justify-content:center}
+.hero h1{font-size:clamp(48px,8vw,92px);font-weight:700;color:var(--ink)}
+.hero .tag{font-family:var(--font);font-size:clamp(20px,2.4vw,26px);color:var(--muted);margin-top:10px}
+.dates{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 28px;margin-top:18px;font-size:16px;color:var(--ink)}
+.dates span{white-space:nowrap}
+.dates i{font-style:normal;color:var(--muted)}
+.scene{display:block;width:100%;height:clamp(240px,34vw,440px);margin-top:-10px}
+.bob{animation:bob 6s ease-in-out infinite}
+.w1{animation:drift 9s ease-in-out infinite}
+.w2{animation:drift 12s ease-in-out infinite reverse}
+@keyframes bob{50%{transform:translateY(5px) rotate(-.6deg)}}
+@keyframes drift{50%{transform:translateX(-24px)}}
+@media(prefers-reduced-motion:reduce){.bob,.w1,.w2,.fold{animation:none!important;transition:none!important}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:start}
+.portrait{margin:0;aspect-ratio:4/5;border-radius:6px;background:var(--tint);border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:15px;overflow:hidden}
+.portrait{background:#fbfaf7;border:0}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.loves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.love{border-top:2px solid var(--sea);padding-top:16px;text-align:center}
+.love svg{width:38px;height:38px;color:var(--sea);display:block;margin:0 auto 8px}
+:root[data-theme=dark] .love svg{color:var(--glass)}
+.love b{display:block;font-size:17px}
+.love span{font-size:14px;color:var(--muted)}
+
+/* gallery */
+.sea{background:var(--sea);color:#eef6f8}
+.sea .lead{color:#b9d3dc}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:24px}
+.gal figure{margin:0;aspect-ratio:1;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;position:relative}
+.gal figure img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.gal figure svg{width:44%;opacity:.35}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:8px 10px;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.sea .note{color:#9fc1cc}
+
+/* timeline */
+.tl{position:relative;margin-top:32px;padding-inline-start:34px;max-width:760px}
+.tl::before{content:"";position:absolute;inset-block:6px;inset-inline-start:9px;width:2px;background:repeating-linear-gradient(var(--sea) 0 8px,transparent 8px 14px)}
+.ev{position:relative;padding-bottom:30px}
+.ev::before{content:"";position:absolute;inset-inline-start:-31px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--sun)}
+.ev .yr{font-family:var(--font);font-size:30px;line-height:1;color:var(--sea)}
+:root[data-theme=dark] .ev .yr{color:var(--glass)}
+.ev h3{font-size:21px;margin:6px 0 4px}
+.ev p{color:var(--muted);margin:0}
+
+/* letter */
+.letterBand{background:var(--tint)}
+.letterGrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}
+.stage{position:relative;min-height:420px;perspective:900px}
+.paper{background:var(--paper);color:var(--paperInk);border-radius:3px;padding:28px 26px 22px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 24px -12px rgba(0,0,0,.25);transform-origin:top center;transition:transform .9s ease,opacity .6s ease .5s}
+.greet{font:500 22px var(--font);color:var(--paperInk);background:transparent;border:0;border-bottom:1px dashed #d8d2c4;padding:2px 0;margin-bottom:8px;width:12ch;outline:none}
+.greet:focus-visible{border-bottom-color:var(--sun)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.open{font-size:20px;line-height:1.5;font-weight:600}
+.paper textarea{width:100%;min-height:230px;border:0;resize:vertical;background:repeating-linear-gradient(transparent 0 31px,#d8d2c4 31px 32px);font:19px/32px var(--font);color:var(--paperInk);padding:0;outline:none}
+.paper textarea:focus-visible{box-shadow:0 0 0 2px var(--sun)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.row small{color:#6b6a62;font-size:14px}
+.btn{font:600 16px var(--font);min-height:46px;padding:0 22px;border-radius:40px;border:0;background:var(--sea);color:#fff;cursor:pointer}
+:root[data-theme=dark] .btn{background:var(--glass);color:#0a1b26}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.sent .paper{transform:rotateX(78deg) scaleY(.2);opacity:0}
+.env{position:absolute;inset:0;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .6s ease .9s;text-align:center}
+.sent .env{opacity:1;pointer-events:auto}
+.env svg{width:min(300px,80%);height:auto}
+.env p{font-family:var(--font);font-size:22px;margin:16px 0 12px}
+
+/* share */
+.share{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:start}
+form.mem{display:grid;gap:16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:clamp(18px,3vw,30px)}
+.f label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.f input[type=text],.f textarea{width:100%;font:16px var(--font);padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.f textarea{min-height:130px;resize:vertical}
+.f input:focus-visible,.f textarea:focus-visible{outline:2px solid var(--sea);outline-offset:1px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px dashed var(--line);border-radius:8px;padding:22px;text-align:center;color:var(--muted);cursor:pointer;font-size:15px}
+.drop:hover,.drop.on{border-color:var(--sea);color:var(--ink)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumbs div{width:72px;height:72px;border-radius:6px;overflow:hidden;background:var(--tint);display:grid;place-items:center;font-size:12px;color:var(--muted);text-align:center;padding:2px}
+.thumbs img,.thumbs video{width:100%;height:100%;object-fit:cover}
+.done{display:none;padding:18px;border-radius:8px;background:var(--tint)}
+.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.steps li{display:flex;gap:12px;align-items:baseline}
+.steps b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-family:var(--font);color:var(--sea)}
+:root[data-theme=dark] .steps b{color:var(--glass)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(5,15,22,.92);display:none;place-items:center;z-index:20;padding:20px}
+.lb.on{display:grid}
+.lb figure{margin:0;text-align:center;color:#cfe3ea;font-size:14px}
+.lb img{max-height:82vh;max-width:min(100%,1200px);border-radius:4px;display:block;margin:0 auto 8px}
+.lb .nav{top:50%;transform:translateY(-50%);font-size:30px}
+.lb .prev{inset-inline-start:14px;top:50%}
+.lb .next{inset-inline-start:auto;inset-inline-end:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips button{font:600 15px var(--font);min-height:44px;padding:0 18px;border-radius:40px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#eef6f8;cursor:pointer}
+.chips button[aria-pressed=true]{background:#eef6f8;color:#0b4a6b;border-color:#eef6f8}
+.chips button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.era{font-size:24px;margin:34px 0 0;color:#fff}
+.lb button{position:absolute;top:14px;inset-inline-start:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:24px;cursor:pointer}
+
+footer{background:var(--sea);color:#cfe3ea;text-align:center;padding:40px 16px;font-size:15px}
+footer b{display:block;font-family:var(--font);font-weight:500;font-size:26px;color:#fff;margin-bottom:4px}
+
+@media(max-width:860px){.about,.letterGrid,.share{grid-template-columns:minmax(0,1fr)}.portrait{max-width:340px}.loves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero .top{flex-direction:column;text-align:center}.hero .dates{justify-content:center}nav b{width:100%}nav .wrap{gap:0 16px}.two{grid-template-columns:minmax(0,1fr)}.stage{min-height:460px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>ארנון לייטר ז״ל</b>
+  <a href="#about">קצת עליי</a>
+  <a href="#photos">תמונות</a>
+  <a href="#timeline">הדרך שלי</a>
+  <a href="#letter">כתבו לי</a>
+  <a href="#share">ספרו עליי</a>
+</div></nav>
+
+<header class="hero">
+  <div class="top">
+    <div>
+      <h1>ארנון לייטר</h1>
+      <div class="dates">
+        <span>י״ג בטבת התשט״ז <i>·</i> 28.12.1955</span>
+        <span>ב׳ באייר התשפ״ו <i>·</i> 19.4.2026</span>
+      </div>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f9fb7"/><stop offset="1" stop-color="#2d6f8e"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6487"/><stop offset="1" stop-color="#0f4a6b"/></linearGradient>
+      <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e4a6b"/><stop offset="1" stop-color="#08324a"/></linearGradient>
+      <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd2b5"/><stop offset=".55" stop-color="#f3a07a" stop-opacity=".9"/><stop offset="1" stop-color="#f3a07a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="830" cy="190" r="120" fill="url(#sun)"/>
+    <circle cx="830" cy="190" r="44" fill="#f6b08c"/>
+    <path d="M0 200 C120 186 220 192 330 180 C430 170 520 188 600 196 L600 214 L0 214Z" fill="#8fb3bf" opacity=".55"/>
+    <g fill="none" stroke="#3b5563" stroke-width="2" stroke-linecap="round" opacity=".6">
+      <path d="M280 96 q8 -7 16 0 q8 -7 16 0"/><path d="M330 120 q6 -5 12 0 q6 -5 12 0"/><path d="M250 132 q5 -4 10 0 q5 -4 10 0"/>
+    </g>
+    <rect x="0" y="206" width="1200" height="234" fill="url(#g1)"/>
+    <path d="M760 210 L900 210 L870 440 L790 440Z" fill="#f6c3a4" opacity=".22"/>
+    <g class="w1"><path d="M-60 250 C60 236 140 262 260 248 S460 234 580 250 S800 264 920 246 S1140 236 1260 250 L1260 440 L-60 440Z" fill="url(#g2)"/></g>
+    <g class="bob" style="transform-origin:420px 262px">
+      <path d="M300 258 L540 258 C530 284 500 298 450 300 L360 300 C328 298 308 284 300 258Z" fill="#f4efe6"/>
+      <path d="M306 270 L534 270 C526 286 500 296 452 298 L360 298 C334 296 314 286 306 270Z" fill="#c9553e"/>
+      <path d="M300 258 L540 258 L538 263 L302 263Z" fill="#7a3a2b"/>
+      <rect x="460" y="222" width="54" height="36" rx="3" fill="#e9e2d4"/>
+      <rect x="470" y="230" width="16" height="12" fill="#7fb0c2"/>
+      <rect x="456" y="218" width="62" height="6" rx="2" fill="#5b6b72"/>
+      <circle cx="372" cy="214" r="10" fill="#3a3530"/>
+      <path d="M360 206 q12 -12 24 0 Z" fill="#2c4a5a"/>
+      <path d="M362 222 C356 234 356 248 360 258 L390 258 C392 246 390 232 384 222Z" fill="#2f5d73"/>
+      <path d="M382 232 L404 226" stroke="#2f5d73" stroke-width="7" stroke-linecap="round"/>
+      <path d="M402 228 L250 128" stroke="#4a3a2c" stroke-width="3" stroke-linecap="round"/>
+      <path d="M250 128 C232 190 226 250 222 300" fill="none" stroke="#e9f1f3" stroke-width="1.2" opacity=".85"/>
+    </g>
+    <circle cx="222" cy="300" r="4" fill="#e8835c"/>
+    <g class="w2"><path d="M-60 312 C80 296 200 326 340 310 S600 292 740 312 S1000 330 1140 308 S1260 300 1300 310 L1300 440 L-60 440Z" fill="url(#g3)"/></g>
+    <g stroke="#cfe6ef" stroke-width="2" stroke-linecap="round" opacity=".35">
+      <path d="M120 360 h60"/><path d="M520 380 h90"/><path d="M900 350 h50"/><path d="M1020 400 h70"/><path d="M300 410 h40"/>
+    </g>
+  </svg>
+</header>
+
+<section class="band" id="about"><div class="wrap about">
+  <figure class="portrait"><img src="photos/portrait.jpg" alt="ארנון לייטר, דיוקן בצבעי מים"></figure>
+  <div>
+    <h2>קצת עליי</h2>
+    <p class="open">מי שמכיר אותי יודע שאני לא אוהב לדבר על עצמי הרבה, או לדבר בכלל. אבל כל עוד מצאתי דרך להמשיך לתקשר איתכם, אני בפנים!</p>
+    <p>חלקכם מכירים אותי בתור "איש הים" או "האיש והחכה". ככה זה כשאתה אוהב את הים כל כך. הייתי אוהב להגיע לים בכל עונה, כל שעה, כל הזמן. בימי שבת הייתי מבלה שעות עם החכה, מקשיב לגלים עד שמימד הזמן פשוט היה נעלם.</p>
+    <p>חלקכם מכירים אותי בתור "איש הפאבליק". המקום השכונתי הקטן שהצליח להכיל את כל המבלים וכל האנשים שרק חיכו להגיע למקום שלי, איזו גאווה! הופעות, זמרים, חיוכים, חגיגות! בין אם זה היה בפאב "המרתף" בעין הקורא, ב"פאבליק" ברחוב הרצל בראשון לציון או באזור התעשייה הישן, המקום החליף כתובות, האווירה לא השתנתה והאנשים המשיכו להגיע. איזו תקופה, אה? תרימו צ'ייסר גם בשבילי.</p>
+    <p>חלקכם מכנים אותי "בעלי", "אבא", "פפיטוס", "בובה" או "ארנונל'ה", אבל בשביל כולכם הייתי פשוט אני. שפת האהבה הייתה שונה, אבל כמה אני אוהב אתכם.</p>
+    <p>אני אוהב ללמד אתכם לרכב על אופניים, לגדל לכם את שלל הצמחים והפירות שיש לעולם להציע, ללמד אתכם על הטבע ולספר את אותן הבדיחות לאורך השנים.</p>
+    <p>היו אומרים עליי שאני "הנדי-מן". קחו לדוגמה את הארון של מאי, הבת הגדולה שלי. אם היה לי שקל על כל פעם שפירקתי והרכבתי לה את אותו ארון ישן בכל מעבר דירה, כבר מזמן הייתי מיליונר. אהבתי לבנות בית עץ, נדנדה, ערסל, לגדל תוכים, דגים, ואת אלימלך, אני מקווה שלא שכחתם.</p>
+    <p>טוב, דיברתי מספיק. מוזמנים להמשיך לדפדף באתר. תיהנו.</p>
+    <div class="loves">
+      <div class="love"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20c4-4 7 4 11 0s7 4 11 0 4-2 4-2"/><path d="M3 26c4-4 7 4 11 0s7 4 11 0 4-2 4-2"/><path d="M22 4v9"/><path d="M22 13a3 3 0 1 1-3 3"/></svg><b>איש הים</b></div>
+      <div class="love"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4a6 6 0 0 0-5.6 8.2L4 22.6 9.4 28l10.4-10.4A6 6 0 0 0 28 12l-4 1-3-3 1-4z"/></svg><b>הנדי-מן</b></div>
+      <div class="love"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h12l-2 22h-8z"/><path d="M10.6 12h10.8"/></svg><b>מקים הפאבליק</b></div>
+      <div class="love"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 28V14"/><path d="M16 16c0-6-4-9-10-9 0 6 4 9 10 9z"/><path d="M16 14c0-5 3-8 9-8 0 5-3 8-9 8z"/><path d="M9 28h14"/></svg><b>איש הטבע</b></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sea" id="photos"><div class="wrap">
+  <h2>תמונות</h2>
+  <p class="lead">כמה רגעים שלי. יש לכם תמונה איתי? שלחו אותה בטופס למטה.</p>
+  <div class="chips" id="chips">
+    <button type="button" data-c="all" aria-pressed="true">הכל</button>
+    <button type="button" data-c="people" aria-pressed="false">משפחה וחברים</button>
+    <button type="button" data-c="pub" aria-pressed="false">פאבליק</button>
+    <button type="button" data-c="nature" aria-pressed="false">ים וטבע</button>
+    <button type="button" data-c="life" aria-pressed="false">רגעים קטנים</button>
+  </div>
+  <div id="galWrap"></div>
+</div></section>
+
+<section class="band" id="timeline"><div class="wrap">
+  <h2>הדרך שלי</h2>
+  <p class="lead">התחנות שלי. עוד יתווספו כאן.</p>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band letterBand" id="letter"><div class="wrap letterGrid">
+  <div>
+    <h2>כתבו לי</h2>
+    <p class="lead">מה שעולה לכם בראש. מילה, זיכרון, משהו שלא הספקתם להגיד. המכתב נחתם ונשלח אליי, ולא יפורסם באתר.</p>
+  </div>
+  <div class="stage" id="stage">
+    <form class="paper" id="letterForm">
+      <input class="greet" id="greet" type="text" value="ארנון," aria-label="פנייה">
+      <label for="letterText" class="sr">המכתב</label>
+      <textarea id="letterText" required placeholder="רציתי להגיד לך…"></textarea>
+      <div class="row">
+        <small id="letterHint">גרסת תצוגה: המכתב עוד לא נשמר</small>
+        <button class="btn" type="submit">לחתום ולשלוח</button>
+      </div>
+    </form>
+    <div class="env" aria-live="polite">
+      <div>
+        <svg viewBox="0 0 300 200"><rect x="6" y="20" width="288" height="174" rx="6" fill="#f3ede1" stroke="#d6cdbb"/><path d="M6 26 L150 120 L294 26" fill="none" stroke="#d6cdbb" stroke-width="2"/><path d="M6 194 L120 104 M294 194 L180 104" stroke="#e3dccd" stroke-width="2"/><circle cx="150" cy="118" r="22" fill="#c9553e"/><path d="M140 118 q5 -6 10 0 q5 -6 10 0" fill="none" stroke="#f6d9cc" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <p>המכתב הגיע אליי.</p>
+        <button class="btn ghost" type="button" id="again">לכתוב מכתב נוסף</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="share"><div class="wrap share">
+  <div>
+    <h2>ספרו עליי</h2>
+    <p class="lead">יש לכם תמונה, סרטון או סיפור עליי? אשמח שתשתפו. כל מה שנשלח עובר קודם דרך המשפחה, ומופיע כאן אחרי אישור.</p>
+    <ol class="steps">
+      <li><b>1</b><span>ממלאים את הטופס ומצרפים תמונות או סרטונים</span></li>
+      <li><b>2</b><span>המשפחה עוברת על מה שנשלח</span></li>
+      <li><b>3</b><span>הזיכרון עולה לאתר, בתמונות או בציר הזמן</span></li>
+    </ol>
+  </div>
+  <div>
+    <form class="mem" id="memForm">
+      <div class="two">
+        <div class="f"><label for="mName">השם שלך</label><input type="text" id="mName" required autocomplete="name"></div>
+        <div class="f"><label for="mRel">הקשר בינינו</label><input type="text" id="mRel" placeholder="חבר, שכן, בן משפחה…"></div>
+      </div>
+      <div class="f"><label for="mText">הזיכרון</label><textarea id="mText" placeholder="סיפור, רגע, משהו שאמרתי…"></textarea></div>
+      <div class="f">
+        <label class="drop" id="drop" for="mFiles">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="7" width="24" height="18" rx="2"/><circle cx="12" cy="14" r="2.5"/><path d="M28 21l-7-7-10 11"/></svg>
+          <span>לבחירת תמונות או סרטונים, או לגרור לכאן</span>
+          <input type="file" id="mFiles" accept="image/*,video/*" multiple>
+        </label>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <button class="btn" type="submit">לשלוח לאישור</button>
+    </form>
+    <div class="done" id="done" aria-live="polite">
+      <p><b>תודה ששיתפת.</b> בגרסת התצוגה הזו הטופס עוד לא מחובר, ולכן שום דבר לא נשלח בפועל. בשלב הבא נחבר אותו כך שכל זיכרון יגיע למשפחה לאישור.</p>
+      <button class="btn ghost" type="button" id="more">לשתף זיכרון נוסף</button>
+    </div>
+  </div>
+</div></section>
+
+<footer><b>ארנון לייטר ז״ל</b>1955 – 2026 · יהי זכרו ברוך</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="תמונה">
+  <button type="button" id="lbClose" aria-label="סגירה">×</button>
+  <button type="button" id="lbPrev" class="nav prev" aria-label="הקודמת">›</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" id="lbNext" class="nav next" aria-label="הבאה">‹</button>
+</div>
+
+<script>
+{
+  // ===== תוכן לעריכה =====
+  // [קובץ, שנה, תקופה, נושא]  נושאים: people / pub / nature / life
+  const photos = [["p31.jpg","","old","pub"],["p32.jpg","","old","pub"],["p33.jpg","","old","pub"],["p34.jpg","","old","pub"],["p35.jpg","","old","pub"],["p36.jpg","","old","pub"],["p37.jpg","","old","pub"],["p38.jpg","","old","pub"],["p39.jpg","","old","pub"],["p40.jpg","","old","pub"],["p42.jpg","","old","nature"],["p43.jpg","","old","pub"],["p44.jpg","","old","life"],["p48.jpg","","old","nature"],["p51.jpg","","old","life"],["p59.jpg","","old","pub"],["p60.jpg","","old","pub"],["p66.jpg","","old","people"],["p75.jpg","","old","life"],["p61.jpg","1989","old","people"],["p82.jpg","1989","old","people"],["p62.jpg","1990","old","people"],["p22.jpg","2000","old","people"],["p49.jpg","2009","new","people"],["p29.jpg","2011","new","nature"],["p30.jpg","2011","new","nature"],["p52.jpg","2011","new","life"],["p25.jpg","2012","new","people"],["p27.jpg","2012","new","nature"],["p50.jpg","2012","new","nature"],["p55.jpg","2012","new","people"],["p56.jpg","2012","new","people"],["p58.jpg","2012","new","people"],["p68.jpg","2012","new","life"],["p69.jpg","2012","new","life"],["p71.jpg","2012","new","nature"],["p72.jpg","2012","new","nature"],["p78.jpg","2012","new","people"],["p23.jpg","2013","old","nature"],["p45.jpg","2013","new","people"],["p63.jpg","2013","new","people"],["p74.jpg","2013","new","people"],["p26.jpg","2014","new","people"],["p64.jpg","2014","new","people"],["p67.jpg","2014","new","people"],["p73.jpg","2014","new","people"],["p53.jpg","2015","new","people"],["p54.jpg","2015","old","people"],["p01.jpg","2016","new","people"],["p02.jpg","2016","new","people"],["p28.jpg","2016","new","people"],["p47.jpg","2016","new","life"],["p77.jpg","2016","new","people"],["p83.jpg","2016","new","people"],["p03.jpg","2017","new","people"],["p04.jpg","2017","new","people"],["p05.jpg","2017","new","people"],["p06.jpg","2017","new","people"],["p08.jpg","2018","new","life"],["p09.jpg","2018","new","people"],["p10.jpg","2018","new","people"],["p11.jpg","2018","new","people"],["p12.jpg","2018","new","nature"],["p13.jpg","2018","new","nature"],["p79.jpg","2018","new","people"],["p15.jpg","2019","new","people"],["p16.jpg","2019","new","people"],["p17.jpg","2019","new","people"],["p19.jpg","2019","new","people"],["p20.jpg","2019","new","people"],["p21.jpg","2019","new","people"],["p70.jpg","2019","new","people"],["p76.jpg","2019","new","people"],["p80.jpg","2022","new","nature"]];
+  const timeline = [
+    { yr: "1955", title: "נולדתי", text: "י״ג בטבת התשט״ז, 28 בדצמבר 1955" },
+    { yr: "", title: "פאב המרתף", text: "הבר הראשון שלי, בעין הקורא" },
+    { yr: "", title: "הפאבליק, רחוב הרצל", text: "ראשון לציון" },
+    { yr: "", title: "הפאבליק, אזור התעשייה הישן", text: "ראשון לציון" },
+    { yr: "2026", title: "נפרדתי מכם", text: "ב׳ באייר התשפ״ו, 19 באפריל 2026" }
+  ];
+  // =======================
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const $ = id => document.getElementById(id);
+
+  let shown = [], cur = 0, filt = "all";
+  const renderGal = () => {
+    shown = photos.filter(p => filt === "all" || p[3] === filt);
+    $("galWrap").innerHTML = `<div class="gal">` + shown.map((p, i) =>
+      `<figure><img src="photos/thumb/${esc(p[0])}" alt="" data-i="${i}" loading="lazy">${p[1] ? `<figcaption>${esc(p[1])}</figcaption>` : ""}</figure>`).join("") + `</div>`;
+  };
+  renderGal();
+  $("chips").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    filt = b.dataset.c;
+    $("chips").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    renderGal();
+  });
+  const openLb = i => {
+    cur = (i + shown.length) % shown.length;
+    const p = shown[cur];
+    $("lbImg").src = "photos/full/" + p[0];
+    $("lbCap").textContent = (p[1] ? p[1] + " · " : "") + (cur + 1) + " / " + shown.length;
+    $("lb").classList.add("on");
+  };
+  $("galWrap").addEventListener("click", e => {
+    const im = e.target.closest("img"); if (im) openLb(+im.dataset.i);
+  });
+  const closeLb = () => $("lb").classList.remove("on");
+  $("lbClose").addEventListener("click", closeLb);
+  $("lbPrev").addEventListener("click", () => openLb(cur - 1));
+  $("lbNext").addEventListener("click", () => openLb(cur + 1));
+  $("lb").addEventListener("click", e => { if (e.target === $("lb")) closeLb(); });
+  document.addEventListener("keydown", e => {
+    if (!$("lb").classList.contains("on")) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowLeft") openLb(cur + 1);
+    if (e.key === "ArrowRight") openLb(cur - 1);
+  });
+
+  $("tl").innerHTML = timeline.map(t => `<div class="ev">${t.yr ? `<div class="yr">${esc(t.yr)}</div>` : ""}<h3>${esc(t.title)}</h3>${t.text ? `<p>${esc(t.text)}</p>` : ""}</div>`).join("");
+
+  // letter
+  $("letterForm").addEventListener("submit", e => {
+    e.preventDefault();
+    if (!$("letterText").value.trim()) return;
+    $("stage").classList.add("sent");
+  });
+  $("again").addEventListener("click", () => {
+    $("letterText").value = "";
+    $("stage").classList.remove("sent");
+    $("letterText").focus();
+  });
+
+  // memory form
+  const files = $("mFiles"), thumbs = $("thumbs"), drop = $("drop");
+  const show = list => {
+    thumbs.innerHTML = "";
+    [...list].slice(0, 12).forEach(f => {
+      const d = document.createElement("div");
+      const url = URL.createObjectURL(f);
+      if (f.type.startsWith("image/")) { const im = document.createElement("img"); im.src = url; im.alt = ""; d.appendChild(im); }
+      else if (f.type.startsWith("video/")) { const v = document.createElement("video"); v.src = url; v.muted = true; d.appendChild(v); }
+      else d.textContent = f.name;
+      thumbs.appendChild(d);
+    });
+  };
+  files.addEventListener("change", () => show(files.files));
+  ["dragenter","dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("on"); }));
+  ["dragleave","drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("on"); }));
+  drop.addEventListener("drop", e => { if (e.dataTransfer.files.length) { files.files = e.dataTransfer.files; show(files.files); } });
+  $("memForm").addEventListener("submit", e => {
+    e.preventDefault();
+    $("memForm").style.display = "none"; $("done").style.display = "block";
+  });
+  $("more").addEventListener("click", () => {
+    $("memForm").reset(); thumbs.innerHTML = "";
+    $("done").style.display = "none"; $("memForm").style.display = "grid";
+  });
+}
+</script>
+</body>
+</html>
